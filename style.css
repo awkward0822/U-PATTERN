@@ -1,0 +1,116 @@
+/* 全局结构 */
+body {
+    margin: 0;
+    padding: 0;
+    background: #F4F1EC;
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+}
+
+/* 顶部栏 */
+.topbar {
+    height: 60px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E2DFDA;
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* 主布局 */
+.app-container {
+    display: flex;
+    gap: 40px;
+    padding: 40px;
+}
+
+/* 预览窗口 */
+.preview-panel {
+    background: #FFFFFF;
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.preview-canvas {
+    width: 500px;
+    height: 500px;
+}
+
+/* 控制面板 */
+.control-panel {
+    width: 350px;
+    background: #FFFFFF;
+    border-radius: 22px;
+    padding: 25px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    overflow-y: auto;
+    height: 560px;
+}
+
+/* 折叠块 */
+details {
+    margin-bottom: 20px;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+/* 表单控件 */
+label {
+    font-size: 13px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+input[type="color"],
+select,
+input[type="range"] {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+/* 控件区域组织 */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 20px;
+}
+
+.form-section {
+    display: flex;
+    flex-direction: column;
+}
+
+/* 按钮 */
+.ui-btn {
+    background: #1B1D2A;
+    color: #FFFFFF;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.15s;
+}
+
+.ui-btn:hover {
+    background: #2A2D3C;
+}
+
+.button-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>U PATTERN – Parametric Shape Preview</title>
+    
+    <!-- 字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ===========================
+         顶部导航栏
+    ============================ -->
+    <header class="topbar">
+        <div class="logo">U PATTERN</div>
+        <div class="topbar-space"></div>
+    </header>
+
+
+
+    <div class="app-container">
+
+        <!-- ===========================
+             左侧预览（3D）
+        ============================ -->
+        <div class="preview-panel">
+            <div id="preview3d" class="preview-canvas"></div>
+        </div>
+
+
+        <!-- ===========================
+             右侧控制面板
+        ============================ -->
+        <div class="control-panel">
+
+            <!-- CAMERA -->
+            <details open>
+                <summary>Camera View</summary>
+
+                <div class="button-row">
+                    <button class="ui-btn" id="viewTop">Top View</button>
+                    <button class="ui-btn" id="viewIso">Isometric</button>
+                </div>
+            </details>
+
+            <!-- VISIBILITY -->
+            <details open>
+                <summary>Visibility</summary>
+
+                <div class="form-grid">
+                    <label><input type="checkbox" data-param="shape.visibility.showSr_o" checked> Roof Outline</label>
+                    <label><input type="checkbox" data-param="shape.visibility.showSr_s" checked> Roof Surface</label>
+
+                    <label><input type="checkbox" data-param="shape.visibility.showSs_o" checked> Shape Outline</label>
+                    <label><input type="checkbox" data-param="shape.visibility.showSs_s" checked> Shape Surface</label>
+
+                    <label><input type="checkbox" data-param="shape.visibility.showSf_o" checked> Floor Outline</label>
+                    <label><input type="checkbox" data-param="shape.visibility.showSf_s" checked> Floor Surface</label>
+
+                    <label><input type="checkbox" data-param="base.visibility.showBout" checked> Base Outline</label>
+                    <label><input type="checkbox" data-param="base.visibility.showBsur" checked> Base Surface</label>
+                </div>
+            </details>
+
+            <!-- SHAPE GEOMETRY -->
+            <details>
+                <summary>Shape Geometry</summary>
+
+                <div class="form-section">
+                    <label>Mass Type</label>
+                    <select data-param="shape.geometry.masStyp">
+                        <option value="solid">Solid</option>
+                        <option value="void">Void</option>
+                        <option value="wall">Wall</option>
+                    </select>
+
+                    <label>Size Type</label>
+                    <select data-param="shape.geometry.sizStyp">
+                        <option value="scaled">Scaled</option>
+                        <option value="horizontal">Horizontal</option>
+                        <option value="vertical">Vertical</option>
+                        <option value="smaller">Smaller</option>
+                        <option value="bigger">Bigger</option>
+                    </select>
+
+                    <label>Circle Resolution</label>
+                    <input type="range" min="3" max="120" step="1" value="36" data-param="shape.geometry.resScir">
+
+                    <label>Wall Thickness</label>
+                    <input type="range" min="0.01" max="2" step="0.01" value="0.3" data-param="shape.geometry.thiSwal">
+                </div>
+            </details>
+
+            <!-- SHAPE MODIFICATION -->
+            <details>
+                <summary>Shape Modification</summary>
+
+                <div class="form-section">
+                    <label>Shape Height</label>
+                    <input type="range" min="0" max="2" step="0.01" value="0.4" data-param="shape.modification.heiSsha">
+
+                    <label>Floor Height</label>
+                    <input type="range" min="0" max="1" step="0.01" value="0" data-param="shape.modification.heiSflo">
+
+                    <label>Roof Height</label>
+                    <input type="range" min="0" max="2" step="0.01" value="0.2" data-param="shape.modification.heiSroo">
+
+                    <label>Shape Scale</label>
+                    <input type="range" min="10" max="1000" step="10" value="100" data-param="shape.modification.scaSsha">
+
+                    <label>Shape Rotation</label>
+                    <input type="range" min="0" max="360" step="1" value="0" data-param="shape.modification.rotSsha">
+                </div>
+            </details>
+
+            <!-- SHAPE APPEARANCE -->
+            <details>
+                <summary>Shape Appearance</summary>
+
+                <div class="form-section">
+                    <label>Shape Top</label>
+                    <input type="color" data-param="shape.appearance.matSs_t" value="#999999">
+
+                    <label>Shape Side</label>
+                    <input type="color" data-param="shape.appearance.matSs_s" value="#ffffff">
+
+                    <label>Floor Top</label>
+                    <input type="color" data-param="shape.appearance.matSf_t" value="#ffffff">
+
+                    <label>Floor Side</label>
+                    <input type="color" data-param="shape.appearance.matSf_s" value="#999999">
+
+                    <label>Roof Top</label>
+                    <input type="color" data-param="shape.appearance.matSr_t" value="#ffffff">
+
+                    <label>Roof Side</label>
+                    <input type="color" data-param="shape.appearance.matSr_s" value="#999999">
+                </div>
+            </details>
+
+            <!-- BASE GEOMETRY -->
+            <details>
+                <summary>Base Geometry</summary>
+
+                <div class="form-section">
+                    <label>Base Type</label>
+                    <select data-param="base.geometry.shaBtyp">
+                        <option value="rectangle">Rectangle</option>
+                        <option value="rounded rectangle">Rounded Rectangle</option>
+                        <option value="ellipse">Ellipse</option>
+                    </select>
+
+                    <label>Extend Left</label>
+                    <input type="range" min="0" max="3" step="0.01" value="1.4" data-param="base.geometry.extB_l">
+
+                    <label>Extend Right</label>
+                    <input type="range" min="0" max="3" step="0.01" value="1.0" data-param="base.geometry.extB_r">
+
+                    <label>Extend Up</label>
+                    <input type="range" min="0" max="3" step="0.01" value="1.5" data-param="base.geometry.extB_u">
+
+                    <label>Extend Down</label>
+                    <input type="range" min="0" max="3" step="0.01" value="0.9" data-param="base.geometry.extB_d">
+
+                    <label>Base Height</label>
+                    <input type="range" min="0" max="1" step="0.01" value="0.2" data-param="base.geometry.heiB">
+
+                    <label>Radius</label>
+                    <input type="range" min="0" max="5" step="0.1" value="1" data-param="base.geometry.radB">
+
+                    <label>Rotation</label>
+                    <input type="range" min="0" max="360" step="1" value="0" data-param="base.geometry.rotB">
+
+                    <label>Resolution</label>
+                    <input type="range" min="3" max="120" step="1" value="36" data-param="base.geometry.resB">
+                </div>
+            </details>
+
+            <!-- BASE APPEARANCE -->
+            <details>
+                <summary>Base Appearance</summary>
+
+                <div class="form-section">
+                    <label>Top Color</label>
+                    <input type="color" data-param="base.appearance.matB_t" value="#dddddd">
+
+                    <label>Side Color</label>
+                    <input type="color" data-param="base.appearance.matB_s" value="#bbbbbb">
+                </div>
+            </details>
+
+        </div>
+    </div>
+
+
+    <script src="three.min.js"></script>
+    <script src="OrbitControls.js"></script>
+    <script src="main.js"></script>
+
+</body>
+</html>
